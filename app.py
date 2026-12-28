@@ -25,35 +25,52 @@ with st.sidebar:
     st.markdown("4. Semantic + keyword search find the best chunks")
     st.markdown("5. Groq LLM answers and cites the pages")
 
+def build_index(uploaded):
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
+        tmp.write(uploaded.getvalue())
+        tmp_path = tmp.name
+    try:
+        return build_retriever(tmp_path, uploaded.name)
+    finally:
+        os.unlink(tmp_path)
+
+
 # ---------- Upload ----------
-uploaded_file = st.file_uploader(
-    "Upload your PDF",
+uploaded_files = st.file_uploader(
+    "Upload your PDFs",
     type=["pdf"],
-    help="Upload any PDF — resume, research paper, notes, report",
+    accept_multiple_files=True,
+    help="Upload one or more PDFs — resume, research paper, notes, report",
 )
 
-if uploaded_file and groq_api_key:
+if uploaded_files and groq_api_key:
 
-    # ---------- Build the pipeline (only when a NEW file is uploaded) ----------
-    # Streamlit re-runs this whole script on every click, so we save the
-    # retriever in st.session_state and rebuild it only when the file changes.
-    file_key = (uploaded_file.name, uploaded_file.size)
+    documents = st.session_state.setdefault("documents", {})
 
-    if st.session_state.get("file_key") != file_key:
-        with st.spinner("Processing PDF — this may take a moment..."):
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
-                tmp.write(uploaded_file.getvalue())
-                tmp_path = tmp.name
-            retriever, n_pages, n_chunks = build_retriever(tmp_path, uploaded_file.name)
-            os.unlink(tmp_path)
+    # Build an index only for files that are new or changed.
+    for f in uploaded_files:
+        key = (f.name, f.size)
+        if documents.get(f.name, {}).get("key") != key:
+            with st.spinner(f"Processing {f.name} — this may take a moment..."):
+                retriever, n_pages, n_chunks = build_index(f)
+            documents[f.name] = {
+                "key": key,
+                "retriever": retriever,
+                "n_pages": n_pages,
+                "n_chunks": n_chunks,
+            }
 
-        st.session_state.file_key = file_key
-        st.session_state.retriever = retriever
-        st.session_state.n_pages = n_pages
-        st.session_state.n_chunks = n_chunks
-        st.session_state.messages = []
+    # Forget documents that were removed from the uploader.
+    uploaded_names = [f.name for f in uploaded_files]
+    for name in list(documents):
+        if name not in uploaded_names:
+            del documents[name]
 
-    st.success(f"✅ PDF processed — {st.session_state.n_pages} pages, {st.session_state.n_chunks} chunks ready")
+    for name, info in documents.items():
+        st.success(f"✅ {name} — {info['n_pages']} pages, {info['n_chunks']} chunks ready")
+
+    retriever = next(iter(documents.values()))["retriever"]  # temporary: first document
+    st.session_state.setdefault("messages", [])
     st.divider()
 
     answer_chain = build_answer_chain(groq_api_key)
@@ -80,7 +97,7 @@ if uploaded_file and groq_api_key:
 
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
-                answer, docs = ask(st.session_state.retriever, answer_chain, question, mode=search_mode)
+                answer, docs = ask(retriever, answer_chain, question, mode=search_mode)
             st.markdown(answer)
 
             sources = {
@@ -97,9 +114,10 @@ if uploaded_file and groq_api_key:
             {"role": "assistant", "content": answer, "sources": sources}
         )
 
-elif uploaded_file and not groq_api_key:
+elif uploaded_files and not groq_api_key:
     st.warning("⚠️ Please enter your Groq API key in the sidebar to continue")
-elif not uploaded_file and groq_api_key:
+elif not uploaded_files and groq_api_key:
     st.info("📤 Please upload a PDF to get started")
 else:
     st.info("👈 Enter your Groq API key in the sidebar, then upload a PDF")
+

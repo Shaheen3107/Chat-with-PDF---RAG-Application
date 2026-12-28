@@ -69,7 +69,8 @@ if uploaded_files and groq_api_key:
     for name, info in documents.items():
         st.success(f"✅ {name} — {info['n_pages']} pages, {info['n_chunks']} chunks ready")
 
-    retriever = next(iter(documents.values()))["retriever"]  # temporary: first document
+    selected_name = st.selectbox("Ask about which document?", list(documents.keys()))
+    retriever = documents[selected_name]["retriever"]
     st.session_state.setdefault("messages", [])
     st.divider()
 
@@ -91,9 +92,10 @@ if uploaded_files and groq_api_key:
 
     # New question
     if question := st.chat_input("Ask anything about your PDF..."):
-        st.session_state.messages.append({"role": "user", "content": question})
+        question_shown = f"*({selected_name})* {question}"
+        st.session_state.messages.append({"role": "user", "content": question_shown})
         with st.chat_message("user"):
-            st.markdown(question)
+            st.markdown(question_shown)
 
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
@@ -120,4 +122,3 @@ elif not uploaded_files and groq_api_key:
     st.info("📤 Please upload a PDF to get started")
 else:
     st.info("👈 Enter your Groq API key in the sidebar, then upload a PDF")
-

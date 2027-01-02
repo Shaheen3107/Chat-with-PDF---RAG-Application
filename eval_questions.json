@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "document": "KNN.pdf",
+    "question": "Why is KNN called a lazy learner?",
+    "answer_contains": [
+      "prediction"
+    ]
+  },
+  {
+    "id": 2,
+    "document": "KNN.pdf",
+    "question": "What is validation data used for?",
+    "answer_contains": [
+      "hyper"
+    ]
+  },
+  {
+    "id": 3,
+    "document": "KNN.pdf",
+    "question": "Why should a Pipeline be used together with cross-validation?",
+    "answer_contains": [
+      "leakage"
+    ]
+  },
+  {
+    "id": 4,
+    "document": "KNN.pdf",
+    "question": "What does cross_val_score return?",
+    "answer_contains": [
+      "fold"
+    ]
+  },
+  {
+    "id": 5,
+    "document": "KNN.pdf",
+    "question": "In the coding example, which class is used for KNN and how many neighbors are set?",
+    "answer_contains": [
+      "KNeighborsClassifier",
+      "5"
+    ]
+  },
+  {
+    "id": 6,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What is the difference between Ridge and Lasso?",
+    "answer_contains": [
+      "L1",
+      "L2"
+    ]
+  },
+  {
+    "id": 7,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "Which method do the notes suggest for choosing K in KNN?",
+    "answer_contains": [
+      "cross"
+    ]
+  },
+  {
+    "id": 8,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "For a node with 3 positives and 7 negatives, what is the Gini impurity?",
+    "answer_contains": [
+      "0.42"
+    ]
+  },
+  {
+    "id": 9,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What are the two key parameters of DBSCAN?",
+    "answer_contains": [
+      "eps",
+      "min"
+    ]
+  },
+  {
+    "id": 10,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What are the three gates of an LSTM?",
+    "answer_contains": [
+      "forget",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "id": 11,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What data was BERT pre-trained on?",
+    "answer_contains": [
+      "Wikipedia",
+      "BookCorpus"
+    ]
+  },
+  {
+    "id": 12,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What is the difference between stemming and lemmatization?",
+    "answer_contains": [
+      "dictionary"
+    ]
+  },
+  {
+    "id": 13,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What is the range of the silhouette score?",
+    "answer_contains": [
+      "-1",
+      "1"
+    ]
+  },
+  {
+    "id": 14,
+    "document": "both",
+    "question": "Compare how the KNN PDF and the ML self notes explain why KNN needs feature scaling.",
+    "answer_contains": [
+      "distance"
+    ]
+  },
+  {
+    "id": 15,
+    "document": "both",
+    "question": "Do both documents describe KNN as a lazy learner?",
+    "answer_contains": [
+      "lazy"
+    ]
+  },
+  {
+    "id": 16,
+    "document": "none",
+    "question": "What is Naive Bayes?",
+    "answer_contains": []
+  },
+  {
+    "id": 17,
+    "document": "none",
+    "question": "How do I install Docker?",
+    "answer_contains": []
+  }
+]

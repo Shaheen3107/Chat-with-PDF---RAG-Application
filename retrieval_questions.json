@@ -1,0 +1,109 @@
+[
+  {
+    "id": 1,
+    "document": "KNN.pdf",
+    "question": "Why is KNN called a lazy learner?",
+    "gold": [
+      "does not learn a model during training"
+    ]
+  },
+  {
+    "id": 2,
+    "document": "KNN.pdf",
+    "question": "What is validation data used for?",
+    "gold": [
+      "used to tune hyperparameters and select models"
+    ]
+  },
+  {
+    "id": 3,
+    "document": "KNN.pdf",
+    "question": "Why should a Pipeline be used together with cross-validation?",
+    "gold": [
+      "scaling happens inside each CV fold",
+      "Prevents data leakage"
+    ]
+  },
+  {
+    "id": 4,
+    "document": "KNN.pdf",
+    "question": "What does cross_val_score return?",
+    "gold": [
+      "Scores for each fold"
+    ]
+  },
+  {
+    "id": 5,
+    "document": "KNN.pdf",
+    "question": "In the coding example, which class is used for KNN and how many neighbors are set?",
+    "gold": [
+      "KNeighborsClassifier(n_neighbors=5)"
+    ]
+  },
+  {
+    "id": 6,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What is the difference between Ridge and Lasso?",
+    "gold": [
+      "Ridge uses L2 penalty",
+      "Lasso uses L1 penalty"
+    ]
+  },
+  {
+    "id": 7,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "Which method do the notes suggest for choosing K in KNN?",
+    "gold": [
+      "Use K fold cross validation",
+      "Finding the K is a bias-variance tradeoff problem"
+    ]
+  },
+  {
+    "id": 8,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "For a node with 3 positives and 7 negatives, what is the Gini impurity?",
+    "gold": [
+      "= 0.42"
+    ]
+  },
+  {
+    "id": 9,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What are the two key parameters of DBSCAN?",
+    "gold": [
+      "Epsilon (eps)"
+    ]
+  },
+  {
+    "id": 10,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What are the three gates of an LSTM?",
+    "gold": [
+      "Forget Gate: Decides what to throw away"
+    ]
+  },
+  {
+    "id": 11,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What data was BERT pre-trained on?",
+    "gold": [
+      "Google trained it on Wikipedia and BookCorpus"
+    ]
+  },
+  {
+    "id": 12,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What is the difference between stemming and lemmatization?",
+    "gold": [
+      "Chops off suffixes using rules"
+    ]
+  },
+  {
+    "id": 13,
+    "document": "ML Self Notes (AutoRecovered).docx",
+    "question": "What is the range of the silhouette score?",
+    "gold": [
+      "Score ranges -1 to 1"
+    ]
+  }
+]
